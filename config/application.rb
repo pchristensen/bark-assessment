@@ -11,6 +11,8 @@ module BarkAssessment
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
+    config.api_only = true
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
@@ -25,6 +27,10 @@ module BarkAssessment
     # config.eager_load_paths << Rails.root.join("extras")
 
     config.generators do |g|
+      g.helper false
+      g.assets false
+      g.views false
+
       g.test_framework :rspec,
                        fixtures: true,
                        view_specs: false,
