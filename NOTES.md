@@ -8,11 +8,11 @@ Requirements: https://gist.github.com/brandonhilkert/76f8f273d33995762e04c48c38a
 
 (*) denotes that a requirement has been completed
 
-1. Models
+1. (*) Models
     1. (*) User
         1. fields
             1. username
-    2. Note
+    2. (*) Note
         1. belongs_to User (required)
         2. fields
             1. title
@@ -59,6 +59,14 @@ Requirements: https://gist.github.com/brandonhilkert/76f8f273d33995762e04c48c38a
 rails g model User username:string
 ```
 
+```
+# Note
+# - title:string
+# - body:text
+# - tags:text # I wanted this to be jsonb but SQLite doesn't support it
+# - user:belongs_to
+rails g model Note title:string body:text tags:text user:belongs_to
+```
 
 2. Create controllers
     - use Grape API? Or Rails built-ins?
