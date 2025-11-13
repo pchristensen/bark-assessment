@@ -19,14 +19,14 @@ Requirements: https://gist.github.com/brandonhilkert/76f8f273d33995762e04c48c38a
             2. body
             3. tags
 
-2.  Controllers (API endpoints)
-    1. Notes
+2.  (*)Controllers (API endpoints)
+    1. (*) Notes
         1. index
         2. show
         3. create
         4. update
         5. destroy
-    2.  return JSON endpoints
+    2.  (*) return JSON endpoints
 
 3. Auth
 
@@ -69,7 +69,8 @@ rails g model Note title:string body:text tags:text user:belongs_to
 ```
 
 2. Create controllers
-    - use Grape API? Or Rails built-ins?
+    - Rails built-in is fine for this
+    - I had to clean out some stuff because I started the project as a regular Rails app (see commit 6267c2febb)
 
 3. Add Auth
     - API keys, check with `has_secure_token`
