@@ -6,8 +6,12 @@ Requirements: https://gist.github.com/brandonhilkert/76f8f273d33995762e04c48c38a
 ## Requirements Plan
 (This is basically a restatement of the requirements, but rephrasing it in my own words helps me internalize it. It also gives me reference numbers for each requirement (e.g. Notes#show is 2.1.2))
 
+(*) denotes that a requirement has been completed
+
 1. Models
-    1. User
+    1. (*) User
+        1. fields
+            1. username
     2. Note
         1. belongs_to User (required)
         2. fields
@@ -40,6 +44,7 @@ Requirements: https://gist.github.com/brandonhilkert/76f8f273d33995762e04c48c38a
 
 7. Documentation (README)
     1. Setup instructions
+        - there's no requirement to have an interface for creating users, so they will be created from console (be sure to document)
     2. 1-2 paragraphs about design decisions
     3. What you would add/change if this were a production system
 
@@ -47,6 +52,13 @@ Requirements: https://gist.github.com/brandonhilkert/76f8f273d33995762e04c48c38a
 ## Plan of Attack and Implementation Notes
 
 1. Create models
+```
+# User
+# - username
+# (will add auth fields later)
+rails g model User username:string
+```
+
 
 2. Create controllers
     - use Grape API? Or Rails built-ins?
