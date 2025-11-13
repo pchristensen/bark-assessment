@@ -50,3 +50,4 @@ All of these would be depending on the customer or business need, but here are s
 - User CRUD outside of the console
 - Affordance for rich text for note bodies. Since this is an API, this could just be a contract or convention for e.g. we will properly store Markdown syntax but strip HTML tags, and the client can follow that convention.
 - I could keep going on this, but my time is up.
+- Add CI and deployment infrastructure
