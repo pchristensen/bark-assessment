@@ -14,6 +14,26 @@ RSpec.describe "Notes", type: :request do
         json_response = JSON.parse(response.body)
         expect(json_response.size).to eq(3)
       end
+
+      context "auth scoping" do
+        let(:other_user) { create(:user) }
+        let!(:other_user_note) { create(:note, user: other_user) }
+
+        it "only returns notes for the authenticated user" do
+          get notes_path, headers: { "Authorization" => user.api_key }
+          expect(response).to have_http_status(:success)
+          json_response = JSON.parse(response.body)
+          expect(json_response.size).to eq(3)
+        end
+
+        it "does not return notes for other users" do
+          get notes_path, headers: { "Authorization" => user.api_key }
+          expect(response).to have_http_status(:success)
+          json_response = JSON.parse(response.body)
+          expect(json_response.size).to eq(3)
+          expect(json_response.map { |note| note["id"] }).not_to include(other_user_note.id)
+        end
+      end
     end
 
     describe "GET /show" do

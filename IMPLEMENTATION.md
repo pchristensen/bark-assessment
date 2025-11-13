@@ -28,10 +28,11 @@ Requirements: https://gist.github.com/brandonhilkert/76f8f273d33995762e04c48c38a
         5. destroy
     2.  (*) return JSON endpoints
 
-3. Auth
+3. (*) Auth
 
-4. Tests
+4. (*) Tests
     - "representative"
+    - I didn't have time to include complete auth scoping tests, but the one in "GET /index" shows the point
 
 5. Optional
     1. Endpoint to search notes by tag
