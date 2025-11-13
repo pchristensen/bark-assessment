@@ -55,4 +55,5 @@ Requirements: https://gist.github.com/brandonhilkert/76f8f273d33995762e04c48c38a
     - API keys, check with `has_secure_token`
     - Add discussion of JWT or username/password options in Documentation
 
-3. 
+4. Testing
+    - prefer Rspec
