@@ -34,9 +34,9 @@ Requirements: https://gist.github.com/brandonhilkert/76f8f273d33995762e04c48c38a
     - "representative"
     - I didn't have time to include complete auth scoping tests, but the one in "GET /index" shows the point
 
-5. Optional
-    1. Endpoint to search notes by tag
-    2. Endpoint to return all notes created in the last 7 days
+5. (*) Optional
+    (*) 1. Endpoint to search notes by tag
+    (*) 2. Endpoint to return all notes created in the last 7 days
 
 6. Deliverables
     1. Link to public Github repo

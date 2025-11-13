@@ -36,6 +36,34 @@ RSpec.describe "Notes", type: :request do
       end
     end
 
+    describe "GET /recent" do
+      let!(:recent_notes) { create_list(:note, 3, user:, created_at: 1.day.ago) }
+      let!(:old_notes) { create_list(:note, 3, user:, created_at: 8.days.ago) }
+
+      it "returns recent notes" do
+        get recent_notes_path, headers: { "Authorization" => user.api_key }
+        expect(response).to have_http_status(:success)
+        json_response = JSON.parse(response.body)
+        expect(json_response.size).to eq(3)
+        expect(json_response.map { |note| note["id"] }).to include(*recent_notes.map(&:id))
+        expect(json_response.map { |note| note["id"] }).not_to include(*old_notes.map(&:id))
+      end
+    end
+
+    describe "GET /search_by_tag" do
+      let!(:notes_with_tag) { create_list(:note, 3, user:, tags: [ "test" ]) }
+      let!(:notes_without_tag) { create_list(:note, 3, user:, tags: [ "other" ]) }
+
+      it "returns notes with the given tag" do
+        get search_by_tag_notes_path, params: { tag: "test" }, headers: { "Authorization" => user.api_key }
+        expect(response).to have_http_status(:success)
+        json_response = JSON.parse(response.body)
+        expect(json_response.size).to eq(3)
+        expect(json_response.map { |note| note["id"] }).to include(*notes_with_tag.map(&:id))
+        expect(json_response.map { |note| note["id"] }).not_to include(*notes_without_tag.map(&:id))
+      end
+    end
+
     describe "GET /show" do
       let(:note) { create(:note, user:) }
 

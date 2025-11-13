@@ -1,7 +1,12 @@
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  resources :notes, only: [ :index, :show, :create, :update, :destroy ]
+  resources :notes, only: [ :index, :show, :create, :update, :destroy ] do
+    collection do
+      get :recent
+      get :search_by_tag
+    end
+  end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
